@@ -3,7 +3,9 @@
 softqd3d is QuickDraw 3D for the classic Mac OS. It is a fork of
 [Quesa](https://github.com/jwwalker/Quesa), the open-source
 implementation of the QuickDraw 3D API, at the last version that builds
-for the classic Mac OS (July 2007). It draws with OpenGL. clang-retro
+for the classic Mac OS (July 2007). It draws with Apple OpenGL on
+PowerPC and with [softgl](https://github.com/clang-retro/softgl) on 68k
+Macs. clang-retro
 compiles it with the classic Mac OS sysroot of
 [mac-sdk](https://github.com/clang-retro/mac-sdk).
 

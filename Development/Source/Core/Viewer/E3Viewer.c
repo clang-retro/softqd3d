@@ -447,8 +447,17 @@ static void e3viewer_drawButton(TQ3ViewerData *data,
 
 		E3Area_ToRect(butnRect, &r);
 		drawInfo.state = down ? kThemeStatePressed : kThemeStateActive;
+	#if TARGET_RT_MAC_CFM
 		DrawThemeButton(&r, kThemeMediumBevelButton, 
 			&drawInfo, NULL, NULL, NULL, 0);
+	#else
+		// The 68k build: the Appearance Manager theme calls are for
+		// PowerPC only. Draw a framed button, inverted when it is down.
+		EraseRect(&r);
+		FrameRect(&r);
+		if (down)
+			InvertRect(&r);
+	#endif
 
 		GetGWorld(&oldGWorld, &oldDevice);
 		if (!sIconImages || !sIconMasks)

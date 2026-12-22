@@ -1,0 +1,4 @@
+# The sources that only the 68k build compiles. The 68k build draws with
+# softgl, which has no Code Fragment Manager library to search: this file
+# gives the addresses of its extension functions by name.
+Development/Source/Platform/Mac/E3MacSoftGLProcs.cpp

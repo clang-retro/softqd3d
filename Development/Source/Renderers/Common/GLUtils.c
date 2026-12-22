@@ -55,6 +55,10 @@
 
 	#include <wingdi.h>
 
+#elif QUESA_OS_MACINTOSH && !QUESA_UH_IN_FRAMEWORKS && !TARGET_RT_MAC_CFM
+
+	#include "E3MacSoftGLProcs.h"
+
 #elif QUESA_OS_MACINTOSH && !QUESA_UH_IN_FRAMEWORKS && !TARGET_API_MAC_CARBON
 
 	#include <CodeFragments.h>
@@ -501,6 +505,16 @@ void*	GLGetProcAddress( const char* funcName )
 void*	GLGetProcAddress( const char* funcName )
 {
 	return (void*)glXGetProcAddressARB( (const GLubyte*)funcName );
+}
+
+#elif QUESA_OS_MACINTOSH && !QUESA_UH_IN_FRAMEWORKS && !TARGET_RT_MAC_CFM
+
+// Finds an extension function of softgl by name. The 68k build draws with
+// softgl, which is a static library: E3MacSoftGLProcs.cpp has a table of
+// the functions that softgl gives. Gives NULL for any other name.
+void*	GLGetProcAddress( const char* funcName )
+{
+	return E3MacSoftGL_GetProcAddress( funcName );
 }
 
 #elif QUESA_OS_MACINTOSH && !QUESA_UH_IN_FRAMEWORKS && !TARGET_API_MAC_CARBON

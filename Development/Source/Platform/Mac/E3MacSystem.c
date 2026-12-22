@@ -568,6 +568,14 @@ E3MacSystem_LoadPlugins(void)
 
 
 
+#if !TARGET_RT_MAC_CFM
+	// The 68k build has no Code Fragment Manager, so it cannot load
+	// plug-in fragments. Its renderers are in the static library.
+	return;
+#endif
+
+
+
 	// Initialise ourselves
 	isOnOSX = (Gestalt(gestaltSystemVersion, &sysVersion) == noErr) &&
 		(sysVersion >= 0x00001000);

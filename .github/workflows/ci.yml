@@ -1,5 +1,6 @@
-# Builds softqd3d for the classic Mac OS on PowerPC with the nightly
-# clang-retro toolchain and runs the test in the PowerPC simulator.
+# Builds softqd3d for the classic Mac OS with the nightly clang-retro
+# toolchain, for PowerPC and for 68k (with softgl), and runs the test in
+# the simulators of the sysroot.
 name: CI
 
 on:
@@ -37,3 +38,37 @@ jobs:
         run: |
           CLANG="$CLANG_RETRO/bin/clang" Development/Projects/Classic/test.sh \
             "$RUNNER_TEMP/mac/macos-classic" build
+
+  # Build softgl and the library for 68k Macs, and run the test in the
+  # 68k simulator of the sysroot as a 68000 and as a 68020.
+  classic-68k:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get softgl
+        uses: actions/checkout@v7
+        with:
+          repository: clang-retro/softgl
+          path: softgl
+          persist-credentials: false
+      - uses: clang-retro/toolchain/.github/actions/setup-toolchain@main
+        with:
+          sysroots: macos-classic
+          path: ${{ runner.temp }}/mac
+      - uses: clang-retro/toolchain/.github/actions/setup-toolchain@main
+      - name: Install unicorn
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q unicorn
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Build softgl for 68k Macs
+        run: |
+          mac="$RUNNER_TEMP/mac/macos-classic"
+          make -C softgl -j"$(nproc)" OUT="$RUNNER_TEMP/softgl" AR="$CLANG_RETRO/bin/llvm-ar" NURBS=0 \
+            CC="$CLANG_RETRO/bin/clang --target=m68k-apple-macos -mcmodel=large -isystem $mac/lib/include" \
+            MAC_SDK="$mac" MAC_CLANG="$CLANG_RETRO/bin/clang" CFLAGS="-O2" all mac
+      - name: Build and test
+        run: |
+          CLANG="$CLANG_RETRO/bin/clang" SOFTGL="$RUNNER_TEMP/softgl" \
+            Development/Projects/Classic/test.sh "$RUNNER_TEMP/mac/macos-classic" build 68k

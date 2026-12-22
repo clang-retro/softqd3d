@@ -24,4 +24,30 @@
 #endif
 /* Quesa uses the Carbon accessor functions also in its classic build. */
 #include <CarbonAccessors.h>
+#if !TARGET_RT_MAC_CFM
+/* The 68k build. Mac OS 8.5 gives GetWindowBounds only in the PowerPC
+ * library WindowsLib. This version gets the bounds of the structure
+ * region or the content region from the window record, in global
+ * coordinates. For other regions, it gives an empty rectangle and
+ * paramErr. */
+#include <MacWindows.h>
+static inline OSStatus QuesaClassic_GetWindowBounds(WindowRef window,
+                                                    WindowRegionCode regionCode,
+                                                    Rect *globalBounds)
+{
+    WindowPeek peek = (WindowPeek)window;
+    RgnHandle rgn = NULL;
+    if (regionCode == kWindowStructureRgn)
+        rgn = peek->strucRgn;
+    else if (regionCode == kWindowContentRgn)
+        rgn = peek->contRgn;
+    if (rgn == NULL || *rgn == NULL) {
+        SetRect(globalBounds, 0, 0, 0, 0);
+        return paramErr;
+    }
+    *globalBounds = (**rgn).rgnBBox;
+    return noErr;
+}
+#define GetWindowBounds QuesaClassic_GetWindowBounds
+#endif
 #endif

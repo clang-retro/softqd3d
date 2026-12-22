@@ -492,6 +492,36 @@ e3drawcontext_mac_dm_notify(AppleEvent *theEvent)
 //      E3MacDrawContext_RegisterClass : Register the class.
 //-----------------------------------------------------------------------------
 #pragma mark -
+#if !TARGET_RT_MAC_MACHO
+#ifndef gestaltDisplayMgrAttr
+	#define gestaltDisplayMgrAttr		'dply'
+	#define gestaltDisplayMgrPresent	0
+#endif
+
+//-----------------------------------------------------------------------------
+//		e3drawcontext_mac_has_display_manager : Is the Display Manager there?
+//-----------------------------------------------------------------------------
+//		Note :	Gives true when Gestalt says that the Display Manager is
+//				present. On PowerPC it is always true, because Mac OS 8.6
+//				and later have the Display Manager and the Process Manager.
+//-----------------------------------------------------------------------------
+static bool
+e3drawcontext_mac_has_display_manager(void)
+{
+#if TARGET_RT_MAC_CFM
+	return true;
+#else
+	long	response = 0;
+	return (Gestalt(gestaltDisplayMgrAttr, &response) == noErr) &&
+		   ((response & (1L << gestaltDisplayMgrPresent)) != 0);
+#endif
+}
+#endif
+
+
+
+
+
 TQ3Status
 E3MacDrawContext_RegisterClass(void)
 {	E3GlobalsPtr			theGlobals = E3Globals_Get();
@@ -506,8 +536,12 @@ E3MacDrawContext_RegisterClass(void)
 
 #else
 
-	// Register our Display Manager notification callback
-	theGlobals->dmNotifyUPP = NewDMNotificationUPP(e3drawcontext_mac_dm_notify);
+	// Register our Display Manager notification callback. A 68k Mac can
+	// be without the Display Manager (before System 7.5) or without the
+	// Process Manager (System 6): then do not register.
+	theGlobals->dmNotifyUPP = NULL;
+	if (e3drawcontext_mac_has_display_manager())
+		theGlobals->dmNotifyUPP = NewDMNotificationUPP(e3drawcontext_mac_dm_notify);
 	if (theGlobals->dmNotifyUPP != NULL)
 		{
 		ProcessSerialNumber		thePSN;
