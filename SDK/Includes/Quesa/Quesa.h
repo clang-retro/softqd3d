@@ -57,7 +57,8 @@
     !defined(QUESA_OS_COCOA)
 
 	// Mac OS
-	#if ((defined(__MWERKS__) && __dest_os == __mac_os) || defined(MPW_CPLUS) || defined(MPW_C))
+	#if ((defined(__MWERKS__) && __dest_os == __mac_os) || defined(MPW_CPLUS) || defined(MPW_C) || \
+	     (defined(macintosh) && !defined(__MACH__)))
 	    #ifndef QUESA_OS_MACINTOSH
 	        #define QUESA_OS_MACINTOSH              		1
 	    #endif

@@ -49,7 +49,7 @@
 #include "E3DrawContext.h"
 
 #if !QUESA_UH_IN_FRAMEWORKS
-	#include <QuickDraw.h>
+	#include <Quickdraw.h>
 	#include <MacWindows.h>
 #endif
 

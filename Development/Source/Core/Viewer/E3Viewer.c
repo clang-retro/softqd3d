@@ -51,7 +51,7 @@
 	#if QUESA_UH_IN_FRAMEWORKS
 		#include <Carbon/Carbon.h>
 	#else
-		#include <QuickDraw.h>
+		#include <Quickdraw.h>
 		#include <Appearance.h>
 		#include <Resources.h>
 		#include <ColorPicker.h>
