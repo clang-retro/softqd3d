@@ -1,9 +1,10 @@
 // qd3dtest.cpp - a test of softqd3d (QuickDraw 3D over OpenGL) on the
-// classic Mac OS for PowerPC, through the QuickDraw 3D header names. It
-// starts the library, makes a box, gets the bounds of the box through a
-// view, renders the box with the interactive renderer into a pixmap, and
-// checks the clear colour in the pixmap. In the PowerPC simulator, the
-// fake OpenGL of the sysroot (tools/fakegl.py) does the clear.
+// classic Mac OS, through the QuickDraw 3D header names. It starts the
+// library, makes a box, gets the bounds of the box through a view,
+// renders the box with the interactive renderer into a pixmap, and checks
+// the clear colour in the pixmap. On PowerPC, the fake OpenGL of the
+// sysroot (tools/fakegl.py) does the clear in the simulator. On 68k,
+// softgl does it.
 // Development/Projects/Classic/test.sh builds and runs it.
 #include <QD3D.h>
 #include <QD3DCamera.h>
