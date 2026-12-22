@@ -1,0 +1,39 @@
+# Builds softqd3d for the classic Mac OS on PowerPC with the nightly
+# clang-retro toolchain and runs the test in the PowerPC simulator.
+name: CI
+
+on:
+  push:
+    branches: [classic]
+  pull_request:
+    branches: [classic]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Build the library for the classic Mac OS on PowerPC and run the test
+  # in the PowerPC simulator of the sysroot.
+  classic-ppc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      # The classic Mac OS sysroot of mac-sdk. It comes first: the next
+      # step sets $CLANG_RETRO to the compiler.
+      - uses: clang-retro/toolchain/.github/actions/setup-toolchain@main
+        with:
+          sysroots: macos-classic
+          path: ${{ runner.temp }}/mac
+      # Unpacks the nightly, puts its bin on PATH and sets $CLANG_RETRO.
+      - uses: clang-retro/toolchain/.github/actions/setup-toolchain@main
+      - name: Install unicorn
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q unicorn
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Build and test
+        run: |
+          CLANG="$CLANG_RETRO/bin/clang" Development/Projects/Classic/test.sh \
+            "$RUNNER_TEMP/mac/macos-classic" build
