@@ -85,7 +85,7 @@
 	#include <Icons.h>
 	#include <InternetConfig.h>
 	#include <Menus.h>
-	#include <QuickDraw.h>
+	#include <Quickdraw.h>
 	#include <Resources.h>
 	#include <Scrap.h>
 	#include <Sound.h>
