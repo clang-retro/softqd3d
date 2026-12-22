@@ -9,6 +9,7 @@ changes:
 | `Renderers/Common/GLUtils.c` | `GLGetProcAddress` finds the OpenGL functions through the Code Fragment Manager (`GetSharedLibrary` and `FindSymbol` on `OpenGLLibrary`). The classic build has no Core Foundation. |
 | `E3Viewer.c`, `E3MacDrawContext.c` and the viewer headers | `<QuickDraw.h>` becomes `<Quickdraw.h>`, the name of the header in mac-sdk. |
 | `SDK/Includes/Quesa/Quesa*.h` | Each header sets `#pragma options align=power` before its declarations and `#pragma options align=reset` after them. Quesa set the power alignment one time in `Quesa.h` and did not restore it, so the alignment also changed the structures of the program after the include. The QD3D structures keep the same layout. |
+| `SDK/Includes/Quesa/QuesaRenderer.h` | When `RAVE.h` comes first (its guard is `__RAVE__`, or `__MV_RAVE__` in mac-sdk), the header does not declare the RAVE texture filter, vendor and engine constants. `RAVE.h` defines them as macros, and the two declarations cannot be in one program. `TQ3TextureFilter`, `TQ3RaveVendorID` and `TQ3RaveEngineID` are then 32-bit integer types. |
 | `Development/Projects/Classic/` | The build and test scripts, the file lists, and the compatibility headers. |
 
 These changes are for the 68k build:

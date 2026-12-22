@@ -413,6 +413,13 @@ typedef enum TQ3XMethodTypeRenderer {
 } TQ3XMethodTypeRenderer;
 
 
+// RAVE.h (Apple's, or mac-sdk's, which has the guard __MV_RAVE__) defines
+// the RAVE constants as macros. When it comes first, use its constants.
+#if defined(__RAVE__) || defined(__MV_RAVE__)
+typedef TQ3Uns32                                TQ3TextureFilter;
+typedef TQ3Int32                                TQ3RaveVendorID;
+typedef TQ3Int32                                TQ3RaveEngineID;
+#else
 /*!
  *  @enum
  *      TQ3TextureFilter
@@ -491,6 +498,7 @@ typedef enum TQ3RaveEngineID {
     kQAEngine_AppleHW3                          = 2,
     kQAEngine_Size32                            = 0x7FFFFFFF
 } TQ3RaveEngineID;
+#endif
 
 
 
