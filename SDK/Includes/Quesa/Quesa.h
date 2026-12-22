@@ -180,8 +180,8 @@
     #endif
 
 
-    // Ensure compiler settings match QD3D, to be binary compatible
-    #pragma options align=power
+    // Each header sets the QD3D structure alignment around its own
+    // declarations (see the C++ preamble), to be binary compatible
 
 
 	// Export symbols when building a shared library
@@ -293,6 +293,11 @@ typedef signed __int32 int32_t;
 //=============================================================================
 //      C++ preamble
 //-----------------------------------------------------------------------------
+// Use the QD3D structure alignment, and restore the previous one at the end
+#if QUESA_OS_MACINTOSH
+    #pragma options align=power
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -2647,6 +2652,10 @@ Q3Bitmap_SetBit (
 //-----------------------------------------------------------------------------
 #ifdef __cplusplus
 }
+#endif
+
+#if QUESA_OS_MACINTOSH
+    #pragma options align=reset
 #endif
 
 
