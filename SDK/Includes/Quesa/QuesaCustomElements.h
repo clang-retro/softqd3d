@@ -64,6 +64,11 @@
 //=============================================================================
 //      C++ preamble
 //-----------------------------------------------------------------------------
+// Use the QD3D structure alignment, and restore the previous one at the end
+#if QUESA_OS_MACINTOSH
+    #pragma options align=power
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -460,6 +465,10 @@ CETriangleStripElement_Remove(
 //-----------------------------------------------------------------------------
 #ifdef __cplusplus
 }
+#endif
+
+#if QUESA_OS_MACINTOSH
+    #pragma options align=reset
 #endif
 
 #endif
